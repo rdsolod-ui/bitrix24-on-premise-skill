@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Bitrix24 On-Premise",
+      "description": "Version-aware boxed Bitrix24 administration, development, REST integration, security, and release workflows based only on public official documentation.",
+      "skills": [
+        "bitrix24-on-premise"
+      ]
+    }
+  ]
+}
