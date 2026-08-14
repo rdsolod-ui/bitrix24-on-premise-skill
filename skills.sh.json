@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "Bitrix24 On-Premise",
-      "description": "Version-aware boxed Bitrix24 administration, development, REST integration, security, and release workflows based only on public official documentation.",
+      "description": "Version-aware boxed Bitrix24 administration, development, CRM permissions, website integrations, Open Lines, security, and release workflows based only on public official documentation.",
       "skills": [
         "bitrix24-on-premise"
       ]

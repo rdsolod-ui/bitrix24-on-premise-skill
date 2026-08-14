@@ -1,6 +1,6 @@
 ---
 name: bitrix24-on-premise
-description: Administer, audit, troubleshoot, develop, integrate, migrate, update, and safely release self-hosted Bitrix24 (boxed/on-premise) and Bitrix Framework projects, including D7 and legacy PHP APIs, modules, components, ORM, agents/cron, caching, business processes, REST/REST 3.0, webhooks, OAuth, CRM, BitrixVM, security, performance, backups, PHP/database upgrades, and closed-network deployments. Use when a task mentions Bitrix24 in a box, self-hosted Bitrix24, коробочный Битрикс24, 1C-Bitrix, Bitrix Framework, /bitrix, /local, BitrixVM, D7, BX.*, CModule, or Bitrix24 REST. This independent skill is built exclusively from publicly available official 1C-Bitrix/Bitrix24 documentation and official open GitHub repositories; it contains original workflows and links, not proprietary product code or private documentation.
+description: Administer, audit, troubleshoot, develop, integrate, migrate, update, and safely release self-hosted Bitrix24 (boxed/on-premise) and Bitrix Framework projects, including D7 and legacy PHP APIs, modules, components, ORM, agents/cron, caching, business processes, REST/REST 3.0, webhooks, OAuth, CRM permissions, sources, forms, robots, contact centers, Open Lines, online chat, site widgets, authenticated admin UI, BitrixVM, security, performance, backups, PHP/database upgrades, and closed-network deployments. Use when a task mentions Bitrix24 in a box, self-hosted Bitrix24, коробочный Битрикс24, 1C-Bitrix, Bitrix Framework, /bitrix, /local, BitrixVM, D7, BX.*, CModule, or Bitrix24 REST. This independent skill is built exclusively from publicly available official 1C-Bitrix/Bitrix24 documentation and official open GitHub repositories; it contains original workflows and links, not proprietary product code or private documentation.
 ---
 
 # Bitrix24 On-Premise
@@ -14,18 +14,27 @@ navigation and decision layer over public official documentation.
 1. Resolve the actual portal or repository root. Preserve unrelated changes.
 2. Classify the request as advice, read-only diagnosis, implementation,
    migration/update, deployment, or production verification.
-3. For a local installation, run the read-only inspector:
+3. Classify the available access before inspecting anything:
+   - **source-backed box** — portal files and repository are available;
+   - **remote administered box** — only an authenticated UI and/or REST is
+     available;
+   - **external integration** — a separate website or service sends data to
+     the portal.
+4. For a source-backed box, run the read-only inspector:
 
    ```bash
    python3 scripts/inspect_bitrix24.py /path/to/portal
    ```
 
-4. Record the main module version, relevant module versions, PHP, database,
+   Do not run it against an unrelated website or integration repository. For a
+   remote administered box, collect the same facts from system check, module
+   pages, safe REST discovery, and portal settings when available.
+5. Record the main module version, relevant module versions, PHP, database,
    server topology, BitrixVM/BitrixEnv status, agent/cron mode, license/update
    state, backup state, and network restrictions when they affect the task.
-5. Inspect `git status`, deployment metadata, the exact class/method/event,
+6. Inspect `git status`, deployment metadata, the exact class/method/event,
    and available tests before changing files.
-6. Recheck the current public official page for volatile requirements. Never
+7. Recheck the current public official page for volatile requirements. Never
    assume that the newest online method exists in an older box.
 
 Do not turn a read-only audit into a modification. Do not update, migrate,
@@ -46,6 +55,10 @@ without the corresponding user authorization.
 - Read [rest-and-integrations.md](references/rest-and-integrations.md) for REST
   and REST 3.0, scopes, user permissions, webhooks, OAuth, events, batch,
   local apps, custom methods, network access, and 1C integrations.
+- Read [crm-admin-and-site-integrations.md](references/crm-admin-and-site-integrations.md)
+  for authenticated Codex/browser administration, effective CRM permissions,
+  website lead forms, incoming webhooks, contact-center routing, Open Lines,
+  online-chat widgets, behavioral UAT, cleanup, and operational work logs.
 - Read [security-and-release.md](references/security-and-release.md) for
   secrets, personal data, threat boundaries, deployment gates, rollbacks, and
   acceptance evidence.
@@ -55,6 +68,25 @@ Search references before loading broad sections:
 ```bash
 rg -n "crm\.item|EventManager|agents|PHP|PostgreSQL|closed network" references/
 ```
+
+## Operate authenticated portals safely
+
+Before reading authenticated business data or changing a remote portal, show
+the detected portal, account, role, and intended scope and obtain the user's
+authorization. Inventory existing resources before creating or reusing a
+webhook, source, robot, CRM form, Open Line, channel, or widget. Reuse only
+when its owner, site, data contract, permissions, and lifecycle match.
+
+Name every new administrative resource for its site and purpose. Capture its
+stable ID, pre-change settings, and rollback target. After each save, reload
+and reread the stored configuration; a successful click is not evidence that
+the portal persisted the intended state.
+
+For CRM roles, calculate effective access across personal, department, group,
+inherited, and stage-specific rules. Do not infer a user's capability from one
+role or from the label of one permission. Verify the target behavior under the
+target user's effective permissions when authorized, especially stage changes
+on records owned by another employee.
 
 ## Choose the correct extension layer
 
@@ -126,6 +158,11 @@ For code changes, run the narrowest complete matrix available:
    smoke tests for infrastructure work.
 8. A clean diff proving that core, secrets, generated caches, uploads, and
    unrelated files were not changed accidentally.
+
+For UI-managed integrations, also validate a newly isolated browser/session,
+the exact saved IDs and settings, one labeled synthetic end-to-end case, and
+cleanup of only the created test records. State what a single case did not
+prove, such as a full round-robin queue or absence handling.
 
 Report detected versions, evidence sources, chosen extension point, changed
 files/settings, checks executed, deployment state, compatibility assumptions,

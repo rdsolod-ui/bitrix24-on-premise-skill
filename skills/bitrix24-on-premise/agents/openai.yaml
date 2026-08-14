@@ -1,4 +1,4 @@
 interface:
   display_name: "Bitrix24 On-Premise"
-  short_description: "Build and operate boxed Bitrix24 safely"
-  default_prompt: "Use $bitrix24-on-premise to audit or implement this boxed Bitrix24 task safely."
+  short_description: "Build, integrate, and operate boxed Bitrix24 safely"
+  default_prompt: "Use $bitrix24-on-premise to audit or implement this boxed Bitrix24 task with version, permission, production, and behavioral verification gates."

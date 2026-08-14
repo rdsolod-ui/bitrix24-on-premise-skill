@@ -102,6 +102,8 @@ def validate_skill(skill_dir: Path) -> list[str]:
         "rest",
         "administ",
         "security",
+        "open lines",
+        "online chat",
         "publicly available official",
     )
     missing_terms = [term for term in required_terms if term not in lower_description]
@@ -114,6 +116,7 @@ def validate_skill(skill_dir: Path) -> list[str]:
         "agents/openai.yaml",
         "references/administration-and-operations.md",
         "references/architecture-and-development.md",
+        "references/crm-admin-and-site-integrations.md",
         "references/official-sources.md",
         "references/rest-and-integrations.md",
         "references/security-and-release.md",
@@ -186,6 +189,23 @@ def validate_skill(skill_dir: Path) -> list[str]:
                 errors.append(f"read-only inspector contains mutator: {marker}")
         if "read_bytes()" not in inspector_text:
             errors.append("inspector should use bounded read-only file inspection")
+
+    crm_playbook = skill_dir / "references" / "crm-admin-and-site-integrations.md"
+    if crm_playbook.is_file():
+        playbook_text = crm_playbook.read_text(encoding="utf-8")
+        required_playbook_markers = (
+            "Remote administered box",
+            "Calculate effective CRM permissions",
+            "Connect a website lead form",
+            "Route leads to a contact center",
+            "Create an Open Line and online-chat widget",
+            "profile-qualified",
+            "target-user behavior",
+            "Write an operational handoff",
+        )
+        for marker in required_playbook_markers:
+            if marker not in playbook_text:
+                errors.append(f"CRM operational playbook missing marker: {marker}")
 
     for path in skill_dir.rglob("*"):
         if path.is_dir() or "__pycache__" in path.parts:
