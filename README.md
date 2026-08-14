@@ -67,6 +67,8 @@ Skill помогает безопасно работать с коробочны
   точки расширения вместо правки ядра `bitrix/`;
 - охватывает модули, компоненты, ORM, агентов/cron, кеш, бизнес-процессы,
   CRM, webhooks, OAuth, BitrixVM, обновления, резервные копии и закрытые сети;
+- ведёт через лид-формы сайта, эффективные CRM-права, Контакт-центр, открытые
+  линии, онлайн-чат, виджеты и поведенческий UAT;
 - разделяет диагностику, изменение, staging и production-релиз;
 - не выводит секреты из `.settings.php`, `dbconn.php`, webhook URL или CRM.
 
@@ -83,7 +85,9 @@ Skill помогает безопасно работать с коробочны
 - D7 and legacy PHP API selection
 - custom modules, components, templates, ORM, events, agents, cron, and cache
 - business processes, robots, CRM, smart processes, tasks, Disk, and catalog
+- authenticated CRM administration, effective roles, stages, and user-level UAT
 - REST, REST 3.0, webhooks, OAuth, scopes, events, batch, and local apps
+- website lead forms, contact-center routing, Open Lines, online chat, and widgets
 - custom box REST methods and isolated authorization providers
 - installation, BitrixVM/BitrixEnv, PHP/database updates, backup, and restore
 - performance, queues, Push&Pull, closed networks, and production verification
@@ -131,6 +135,7 @@ skills/bitrix24-on-premise/
 ├── references/
 │   ├── administration-and-operations.md
 │   ├── architecture-and-development.md
+│   ├── crm-admin-and-site-integrations.md
 │   ├── official-sources.md
 │   ├── rest-and-integrations.md
 │   └── security-and-release.md
@@ -151,6 +156,19 @@ PHP update. Stay read-only and cite the installed module versions.
 ```text
 Use $bitrix24-on-premise to review this REST integration for scopes, acting-user
 permissions, pagination, retries, idempotency, and duplicate events.
+```
+
+```text
+Use $bitrix24-on-premise to connect this website form to boxed Bitrix24,
+create a dedicated source and contact-center route, keep the webhook secret
+server-side, and prove the flow with a labeled synthetic lead and cleanup.
+```
+
+```text
+Use $bitrix24-on-premise to create a separate Open Line, online chat, widget,
+and contact CRM form for this site without reusing another site's resources.
+Verify the saved IDs, effective permissions, desktop/mobile loader, CRM result,
+and rollback.
 ```
 
 ```text
