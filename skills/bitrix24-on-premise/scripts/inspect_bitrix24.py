@@ -340,6 +340,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == "--article":
+        from inspect_kb_article import main as inspect_article
+
+        return inspect_article(argv[1:])
     args = parse_args(argv)
     if not args.root.exists() or not args.root.is_dir():
         print(f"error: directory does not exist: {args.root}", file=sys.stderr)

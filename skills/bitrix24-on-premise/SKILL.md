@@ -1,6 +1,6 @@
 ---
 name: bitrix24-on-premise
-description: Administer, audit, troubleshoot, develop, integrate, migrate, update, and safely release self-hosted Bitrix24 (boxed/on-premise) and Bitrix Framework projects, including D7 and legacy PHP APIs, modules, components, ORM, agents/cron, caching, business processes, REST/REST 3.0, webhooks, OAuth, CRM permissions, sources, forms, robots, contact centers, Open Lines, online chat, site widgets, authenticated admin UI, BitrixVM, security, performance, backups, PHP/database upgrades, and closed-network deployments. Use when a task mentions Bitrix24 in a box, self-hosted Bitrix24, коробочный Битрикс24, 1C-Bitrix, Bitrix Framework, /bitrix, /local, BitrixVM, D7, BX.*, CModule, or Bitrix24 REST. This independent skill is built exclusively from publicly available official 1C-Bitrix/Bitrix24 documentation and official open GitHub repositories; it contains original workflows and links, not proprietary product code or private documentation.
+description: Administer, audit, troubleshoot, develop, integrate, migrate, update, and safely release self-hosted Bitrix24 (boxed/on-premise) and Bitrix Framework projects, including D7 and legacy PHP APIs, modules, components, ORM, agents/cron, caching, business processes, REST/REST 3.0, webhooks, OAuth, CRM permissions, sources, forms, robots, contact centers, Open Lines, online chat, site widgets, knowledge-base article authoring, editorial tags, publication workflows, authenticated admin UI, BitrixVM, security, performance, backups, PHP/database upgrades, and closed-network deployments. Use when a task mentions Bitrix24 in a box, self-hosted Bitrix24, коробочный Битрикс24, 1C-Bitrix, Bitrix Framework, /bitrix, /local, BitrixVM, D7, BX.*, CModule, or Bitrix24 REST. This independent skill is built exclusively from publicly available official 1C-Bitrix/Bitrix24 documentation and official open GitHub repositories; it contains original workflows and links, not proprietary product code or private documentation.
 ---
 
 # Bitrix24 On-Premise
@@ -43,6 +43,7 @@ without the corresponding user authorization.
 
 ## Route the task
 
+- Read [knowledge-base-articles.md](references/knowledge-base-articles.md) when preparing, reviewing or publishing knowledge-base articles. Verify the editor, required metadata, approval, folder and reader view. To check a local source, run `python scripts/inspect_bitrix24.py --article SOURCE --tag TERM`.
 - Read [official-sources.md](references/official-sources.md) for the canonical
   public documentation map, source hierarchy, licensing boundary, and search
   strategy.

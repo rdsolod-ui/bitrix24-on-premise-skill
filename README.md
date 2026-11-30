@@ -199,3 +199,7 @@ endorsed by, or sponsored by 1C-Bitrix or Bitrix24. Product names and
 trademarks belong to their respective owners. Users remain responsible for
 their product licenses, support agreements, third-party modules, data
 protection obligations, and production changes.
+
+## Knowledge base articles
+
+See [the authoring and publication workflow](skills/bitrix24-on-premise/references/knowledge-base-articles.md). Run `python skills/bitrix24-on-premise/scripts/inspect_bitrix24.py --article guide.docx --tag onboarding --no-external-links` to inspect the source before opening the editor.
