@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## 1.2.0 - 2026-11-30
+
+- Add an article workflow for editor selection, contextual tags, annotated screenshots, optional illustrations, edition approval and publication readback.
+- Extend the read-only inspector with an article source preflight for DOCX, Markdown or text. Portal-specific identities and settings remain local.
+
 ## 1.1.0 - 2026-08-14
 
 - Add a usage-driven Codex playbook for authenticated browser administration,

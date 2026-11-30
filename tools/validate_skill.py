@@ -121,6 +121,8 @@ def validate_skill(skill_dir: Path) -> list[str]:
         "references/rest-and-integrations.md",
         "references/security-and-release.md",
         "scripts/inspect_bitrix24.py",
+        "scripts/inspect_kb_article.py",
+        "references/knowledge-base-articles.md",
     }
     for item in sorted(required_resources):
         if not (skill_dir / item).is_file():
